@@ -2,8 +2,9 @@
 #define INCLUDES_H
 
 #include <iostream>
-
-#include "Item.h"
-#include "ItemFactory.h"
+#include <vector>
+#include <string>
+#include <fstream>
+#include <sstream>
 
 #endif  // INCLUDES_H

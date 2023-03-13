@@ -1,31 +1,59 @@
 #include "ItemFactory.h"
 
-Item* TreforestItemFactory::CreateItem()
+void ItemFactory::ReadItemsFromFile(std::string fileName, std::vector<Item*>& items)
 {
-    const int random = rand() % 2;
-
-    switch(random)
+    std::fstream file(fileName);
+    if (!file.is_open())
     {
-    case 0:
-        return new Brush();
-    case 1:
-        return new Roller();
-    default:
-        return new Tape();
+        std::cout << "Error: Failed to open file: " << fileName << std::endl;
+        return;
     }
+
+    std::string curLine;
+    while (std::getline(file, curLine))
+    {
+        std::stringstream ss(curLine);
+        std::string iName;
+        double iPrice;
+        ss >> iName >> iPrice;
+        if (iName == "Brush")
+        {
+            items.push_back(new Brush());
+        }
+        else if (iName == "Roller")
+        {
+            items.push_back(new Roller());
+        }
+        else if (iName == "Tape")
+        {
+            items.push_back(new Tape());
+        }
+        else
+        {
+            std::cout << "Error: Unknown item '" << iName << "', found in: " << fileName << std::endl;
+        }
+    }
+
+    file.close();
 }
 
-Item* PontypriddItemFactory::CreateItem()
+std::vector<Item*> TreforestItemFactory::GetItems()
 {
-    const int random = rand() % 2;
+    std::vector<Item*> items;
+    ReadItemsFromFile("treforest.items", items);
+    return items;
+}
 
-    switch(random)
-    {
-    case 0:
-        return new Tape();
-    case 1:
-        return new Brush();
-    default:
-        return new Roller();
-    }
+std::vector<Item*> PontypriddItemFactory::GetItems()
+{
+    std::vector<Item*> items;
+    ReadItemsFromFile("pontypridd.items", items);
+    return items;
+}
+
+std::vector<Item*> CardiffItemFactory::GetItems()
+{
+    std::vector<Item*> items;
+    ReadItemsFromFile("cardiff.items", items);
+    return items;
 }
