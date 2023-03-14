@@ -42,7 +42,7 @@ void Utils::ReadItemsFromFile(std::string fileName, std::vector<Item*>& items)
 }
 
 // Will read accessories from a file for a given item and add them to the items vector
-void Utils::ReadAccessoriesFromFile(std::string fileName, Item item, std::vector<Item*> &items)
+void Utils::ReadAccessoriesFromFile(std::string fileName, Item& item, std::vector<Item*> &items)
 {
     std::fstream file(fileName);
     if (!file.is_open())
@@ -54,8 +54,7 @@ void Utils::ReadAccessoriesFromFile(std::string fileName, Item item, std::vector
     std::string curLine;
 
     // these will be stored in the file as I.AccessoryName where I is the item name
-    std::string itemName = item.getName();
-    std::string itemPrefix = itemName + ".";
+    std::string itemPrefix = item.getName() + ".";
 
     while (std::getline(file, curLine))
     {
@@ -73,11 +72,11 @@ void Utils::ReadAccessoriesFromFile(std::string fileName, Item item, std::vector
             // create the accessory
             if (aName == "Extension")
             {
-                //items.push_back(new RollerWithExtension(&item));
+                items.push_back(new RollerWithExtension(new Roller));
             }
             else if (aName == "Dispenser")
             {
-                //items.push_back(new TapeWithDispenser(&item));
+                items.push_back(new TapeWithDispenser(new Tape));
             }
             else
             {

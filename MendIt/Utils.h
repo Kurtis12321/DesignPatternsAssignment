@@ -7,13 +7,11 @@
 
 #include "Includes.h"
 
-#include "Item.h"
-
 class Utils {
+public:
+    static void ReadItemsFromFile(std::string fileName, std::vector<Item*>& items);
 
-    void ReadItemsFromFile(std::string fileName, std::vector<Item*>& items);
-
-    void ReadAccessoriesFromFile(std::string fileName, Item item, std::vector<Item*>& items);
+    static void ReadAccessoriesFromFile(std::string fileName, Item& item, std::vector<Item*>& items);
 
 };
 

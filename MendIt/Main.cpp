@@ -118,7 +118,7 @@ int main()
                     {
                         std::cout << "Enter the number of the accessory you would like to add to your cart: ";
                         int accessoryNum;
-                        std::cin >> accessoryChoice;
+                        std::cin >> accessoryNum;
                         if (accessoryNum < 1 || accessoryNum > accessories.size())
                         {
                             std::cout << "Invalid choice. Please enter a number between 1 and " << accessories.size() << "." << std::endl;
