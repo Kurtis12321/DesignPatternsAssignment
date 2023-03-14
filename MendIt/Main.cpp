@@ -14,7 +14,7 @@ int main()
     ItemFactory* pontypriddFactory = new PontypriddItemFactory();
     ItemFactory* cardiffFactory = new CardiffItemFactory();
     
-    // Display the main menu to the user
+    // Display the main menu
     int branchChoice = 0;
     while (branchChoice < 1 || branchChoice > 3)
     {
@@ -96,8 +96,46 @@ int main()
             }
             else
             {
-                cartItems.push_back(items[itemChoice - 1]);
-                std::cout << items[itemChoice - 1]->getName() << " added to your cart." << std::endl;
+                // Check if the item has any accessories available
+                std::vector<Item*> accessories = items[itemChoice - 1]->getAccessories();
+
+                // If there are accessories, display them to the user
+                if (accessories.size() > 0)
+                {
+                    std::cout << "Accessories available for this item:" << std::endl;
+                    for (int i = 0; i < accessories.size(); i++)
+                    {
+                        std::cout << i + 1 << ". " << accessories[i]->getName() << " (£" << accessories[i]->getPrice() << ")" << std::endl;
+                    }
+
+                    // Ask the user if they would like to add an accessory to their order
+                    std::cout << "Would you like to add an accessory to your order? (y/n): ";
+                    char accessoryChoice;
+                    std::cin >> accessoryChoice;
+
+                    // If the user wants to add an accessory, add it to their cart
+                    if (accessoryChoice == 'y')
+                    {
+                        std::cout << "Enter the number of the accessory you would like to add to your cart: ";
+                        int accessoryNum;
+                        std::cin >> accessoryChoice;
+                        if (accessoryNum < 1 || accessoryNum > accessories.size())
+                        {
+                            std::cout << "Invalid choice. Please enter a number between 1 and " << accessories.size() << "." << std::endl;
+                        }
+                        else
+                        {
+                            cartItems.push_back(accessories[accessoryNum - 1]);
+                            std::cout << accessories[accessoryNum - 1]->getName() << " added to your cart." << std::endl;
+                        }
+                    }
+                    else
+                    {
+                        cartItems.push_back(items[itemChoice - 1]);
+                        std::cout << items[itemChoice - 1]->getName() << " added to your cart." << std::endl;
+                    }
+
+                }
             }
             break;
         }
@@ -180,6 +218,7 @@ int main()
     delete treforestFactory;
     delete pontypriddFactory;
     delete cardiffFactory;
+    delete selectedFactory;
 
     return 0;
 }

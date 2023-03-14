@@ -29,3 +29,23 @@ double Tape::getPrice()
 {
     return 1.99;
 }
+
+std::string RollerWithExtension::getName()
+{
+    return item->getName() + " with extension";
+}
+
+double RollerWithExtension::getPrice()
+{
+    return item->getPrice() + 1.99;
+}
+
+std::string TapeWithDispenser::getName()
+{
+    return item->getName() + " with dispenser";
+}
+
+double TapeWithDispenser::getPrice()
+{
+    return item->getPrice() + 1.99;
+}
