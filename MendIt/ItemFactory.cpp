@@ -70,6 +70,38 @@ void ItemFactory::ReadItemsFromFile(std::string fileName, std::vector<Item*>& it
         {
             items.push_back(new Tape());
         }
+        else if (iName == "Hammer")
+        {
+            items.push_back(new Hammer());
+        }
+        else if (iName == "Screwdriver")
+        {
+            items.push_back(new Screwdriver());
+        }
+        else if (iName == "Saw")
+        {
+            items.push_back(new Saw());
+        }
+        else if (iName == "Drill")
+        {
+            items.push_back(new Drill());
+        }
+        else if (iName == "Chisel")
+        {
+            items.push_back(new Chisel());
+        }
+        else if (iName == "Wrench")
+        {
+            items.push_back(new Wrench());
+        }
+        else if (iName == "Pliers")
+        {
+            items.push_back(new Pliers());
+        }
+        else if (iName == "Spanner")
+        {
+            items.push_back(new Spanner());
+        }
         else
         {
             std::cout << "Error: Unknown item '" << iName << "', found in: " << fileName << std::endl;

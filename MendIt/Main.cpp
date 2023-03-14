@@ -138,6 +138,11 @@ int main()
                             cartItems.push_back(accessories[accessoryNum - 1]);
                             std::cout << accessories[accessoryNum - 1]->getName() << " added to your cart." << std::endl;
                         }
+                        else
+                        {
+                            cartItems.push_back(items[itemChoice - 1]);
+                            std::cout << items[itemChoice - 1]->getName() << " added to your cart." << std::endl;
+                        }
                     }
                     else
                     {

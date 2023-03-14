@@ -46,6 +46,22 @@ void Item::ReadAccessoriesFromFile(std::string fileName, Item& item, std::vector
             {
                 items.push_back(new Dispenser(new Tape));
             }
+            else if (aName == "Nails")
+            {
+                items.push_back(new Nails(new Hammer));
+            }
+            else if (aName == "Screws")
+            {
+                items.push_back(new Screws(new Screwdriver));
+            }
+            else if (aName == "DrillBits")
+            {
+                items.push_back(new DrillBits(new Drill));
+            }
+            else if (aName == "Bolts")
+            {
+                items.push_back(new Bolts(new Wrench));
+            }
             else
             {
                 std::cout << "Error: Unknown accessory '" << aName << "', found in: " << fileName << std::endl;
@@ -93,25 +109,177 @@ double Tape::getPrice()
     return 1.99;
 }
 
+
+// -----------------------------------
+// ---------- Hammer --------------
+// -----------------------------------
+std::string Hammer::getName()
+{
+    return "Hammer";
+}
+
+double Hammer::getPrice()
+{
+    return 2.99;
+}
+
+
+// -----------------------------------
+// ---------- Screwdriver --------------
+// -----------------------------------
+std::string Screwdriver::getName()
+{
+    return "Screwdriver";
+}
+
+double Screwdriver::getPrice()
+{
+    return 1.99;
+}
+
+
+// -----------------------------------
+// ---------- Drill --------------
+// -----------------------------------
+std::string Drill::getName()
+{
+    return "Drill";
+}
+
+double Drill::getPrice()
+{
+    return 4.99;
+}
+
+
+// -----------------------------------
+// ---------- Saw --------------
+// -----------------------------------
+std::string Saw::getName()
+{
+    return "Saw";
+}
+
+double Saw::getPrice()
+{
+    return 3.99;
+}
+
+
+// -----------------------------------
+// ---------- Wrench --------------
+// -----------------------------------
+std::string Wrench::getName()
+{
+    return "Wrench";
+}
+
+double Wrench::getPrice()
+{
+    return 2.99;
+}
+
+
+// -----------------------------------
+// ---------- Pliers --------------
+// -----------------------------------
+std::string Pliers::getName()
+{
+    return "Pliers";
+}
+
+double Pliers::getPrice()
+{
+    return 1.99;
+}
+
+
+// -----------------------------------
+// ---------- Spanner --------------
+// -----------------------------------
+std::string Spanner::getName()
+{
+    return "Spanner";
+}
+
+double Spanner::getPrice()
+{
+    return 2.99;
+}
+
+
+// -----------------------------------
+// ---------- Chisel --------------
+// -----------------------------------
+std::string Chisel::getName()
+{
+    return "Chisel";
+}
+
+double Chisel::getPrice()
+{
+    return 1.99;
+}
+
 // -----------------------------------
 // ----------- ACCESSORIES -----------
 // -----------------------------------
-std::string RollerWithExtension::getName()
+std::string Extension::getName()
 {
     return item->getName() + " with extension";
 }
 
-double RollerWithExtension::getPrice()
+double Extension::getPrice()
 {
     return item->getPrice() + 1.99;
 }
 
-std::string TapeWithDispenser::getName()
+std::string Dispenser::getName()
 {
     return item->getName() + " with dispenser";
 }
 
-double TapeWithDispenser::getPrice()
+double Dispenser::getPrice()
+{
+    return item->getPrice() + 1.99;
+}
+
+std::string Nails::getName()
+{
+    return item->getName() + " with nails";
+}
+
+double Nails::getPrice()
+{
+    return item->getPrice() + 1.99;
+}
+
+std::string Screws::getName()
+{
+    return item->getName() + " with screws";
+}
+
+double Screws::getPrice()
+{
+    return item->getPrice() + 1.99;
+}
+
+std::string DrillBits::getName()
+{
+    return item->getName() + " with drill bits";
+}
+
+double DrillBits::getPrice()
+{
+    return item->getPrice() + 1.99;
+}
+
+std::string Bolts::getName()
+{
+    return item->getName() + " with bolts";
+}
+
+double Bolts::getPrice()
 {
     return item->getPrice() + 1.99;
 }
