@@ -10,6 +10,14 @@ double Brush::getPrice()
     return 3.99;
 }
 
+std::vector<Item*> Brush::getAccessories()
+{
+    std::vector<Item*> accessories;
+
+}
+
+
+
 std::string Roller::getName()
 {
     return "Roller";

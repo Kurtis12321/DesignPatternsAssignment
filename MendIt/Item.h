@@ -17,6 +17,7 @@ class Brush : public Item
 public:
     std::string getName() override;
     double getPrice() override;
+    std::vector<Item*> getAccessories() override;
 };
 
 class Roller : public Item
@@ -24,6 +25,7 @@ class Roller : public Item
 public:
     std::string getName() override;
     double getPrice() override;
+    std::vector<Item*> getAccessories() override;
 };
 
 class Tape : public Item
@@ -31,6 +33,7 @@ class Tape : public Item
 public:
     std::string getName() override;
     double getPrice() override;
+    std::vector<Item*> getAccessories() override;
 };
 
 class ItemDecorator : public Item
