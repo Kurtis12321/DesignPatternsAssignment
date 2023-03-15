@@ -46,9 +46,13 @@ void Item::ReadAccessoriesFromFile(std::string fileName, Item& item, std::vector
             {
                 items.push_back(new Dispenser(new Tape));
             }
-            else if (aName == "Nails")
+            else if (aName == "ShortNails")
             {
-                items.push_back(new Nails(new Hammer));
+                items.push_back(new ShortNails(new Hammer));
+            }
+            else if (aName == "LongNails")
+            {
+                items.push_back(new LongNails(new Hammer));
             }
             else if (aName == "Screws")
             {
@@ -244,12 +248,22 @@ double Dispenser::getPrice()
     return item->getPrice() + 1.99;
 }
 
-std::string Nails::getName()
+std::string ShortNails::getName()
 {
-    return item->getName() + " with nails";
+    return item->getName() + " with short nails";
 }
 
-double Nails::getPrice()
+double ShortNails::getPrice()
+{
+    return item->getPrice() + 1.99;
+}
+
+std::string LongNails::getName()
+{
+    return item->getName() + " with long nails";
+}
+
+double LongNails::getPrice()
 {
     return item->getPrice() + 1.99;
 }

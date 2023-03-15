@@ -123,10 +123,19 @@ public:
     double getPrice() override;
 };
 
-class Nails : public Accessory
+class ShortNails : public Accessory
 {
 public:
-    Nails(Hammer* item) : Accessory(item){}
+    ShortNails(Hammer* item) : Accessory(item){}
+
+    std::string getName() override;
+    double getPrice() override;
+};
+
+class LongNails : public Accessory
+{
+public:
+    LongNails(Hammer* item) : Accessory(item){}
 
     std::string getName() override;
     double getPrice() override;

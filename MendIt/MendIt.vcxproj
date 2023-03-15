@@ -130,12 +130,16 @@
         <ClInclude Include="Includes.h" />
         <ClInclude Include="Item.h" />
         <ClInclude Include="ItemFactory.h" />
+        <ClInclude Include="Observer.h" />
+        <ClInclude Include="Order.h" />
         <ClInclude Include="Utils.h" />
     </ItemGroup>
     <ItemGroup>
         <ClCompile Include="Item.cpp" />
         <ClCompile Include="ItemFactory.cpp" />
         <ClCompile Include="Main.cpp" />
+        <ClCompile Include="Observer.cpp" />
+        <ClCompile Include="Order.cpp" />
         <ClCompile Include="Utils.cpp" />
     </ItemGroup>
     <ItemGroup>
