@@ -1,5 +1,6 @@
 #include "ItemFactory.h"
 
+// Used to get the items for a specific branch
 std::vector<Item*> TreforestItemFactory::GetItems()
 {
     std::vector<Item*> items;
@@ -42,6 +43,7 @@ std::vector<Item*> CardiffItemFactory::GetItems()
     return items;
 }
 
+// Used to read the items for a specific branch from a file
 void ItemFactory::ReadItemsFromFile(std::string fileName, std::vector<Item*>& items)
 {
     std::fstream file(fileName);
@@ -102,7 +104,7 @@ void ItemFactory::ReadItemsFromFile(std::string fileName, std::vector<Item*>& it
         {
             items.push_back(new Spanner());
         }
-        else
+        else // if the item name is not recognised then print an error
         {
             std::cout << "Error: Unknown item '" << iName << "', found in: " << fileName << std::endl;
         }

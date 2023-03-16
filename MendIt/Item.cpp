@@ -1,5 +1,6 @@
 ﻿#include "Item.h"
 
+// used to get the accessories for a specific item
 std::vector<Item*> Item::getAccessories()
 {
     std::vector<Item*> accessories;
@@ -9,6 +10,7 @@ std::vector<Item*> Item::getAccessories()
     return accessories;
 }
 
+// This function will read the accessories for a specific item from a file
 void Item::ReadAccessoriesFromFile(std::string fileName, Item& item, std::vector<Item*>& items)
 {
     std::fstream file(fileName);

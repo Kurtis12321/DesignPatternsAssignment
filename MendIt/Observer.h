@@ -19,6 +19,7 @@ public:
     virtual void notifyObservers() = 0;
 };
 
+// DeliveryStatus is the Subject (Used to set the status of the order)
 class DeliveryStatus : public Subject
 {
 private:
@@ -33,6 +34,9 @@ public:
     void notifyObservers() override;
 };
 
+// OverTheCounterDelivery and OnlineDelivery are Observers (Used to display the status of the order)
+// OverTheCounter is used to display orders made in store
+// Online is used to display orders made online
 class OverTheCounterDelivery : public Observer
 {
 private:

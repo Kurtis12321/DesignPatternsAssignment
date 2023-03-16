@@ -1,0 +1,16 @@
+ORDER ID: ORD41
+Branch: ORD41
+Number of items in order: 4
+Total cost: £20.93
+ORDER ID: ORD41
+Branch: Treforest
+Number of items in order: 2
+Total cost: £8.97
+ORDER ID: ORD5322
+Branch: Treforest
+Number of items in order: 1
+Total cost: £3.99
+ORDER ID: ORD5410
+Branch: Treforest
+Number of items in order: 1
+Total cost: £3.98
