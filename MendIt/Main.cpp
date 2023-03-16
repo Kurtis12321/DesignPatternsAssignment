@@ -63,7 +63,7 @@ int main()
 
         deliveryStatus->registerObserver(onlineObserver); // Register the online delivery observer with the delivery status object
     }
-    
+
     while (running)
     {
         //clear the screen
@@ -89,6 +89,12 @@ int main()
         default:
             std::cout << "Invalid branch choice." << std::endl;
             continue; // Restart the loop
+        }
+
+        if (!isOnline) // if the order is an otc then create the otc observer
+        {
+			otcObserver = new OverTheCounterDelivery(branchName); // Create the over the counter delivery observer
+            deliveryStatus->registerObserver(otcObserver);
         }
         
         // Display the catalog of items available at the chosen branch
@@ -206,16 +212,24 @@ int main()
                 }
                 else // If the cart is not empty, display the items in the cart and ask the user which item they would like to remove
                 {
-                    std::cout << "Enter the number of the item you would like to remove from your cart: ";
+                    std::cout << "Enter the number of the item you would like to remove from your cart (or enter 0 to return): ";
                     int itemChoice;
                     std::cin >> itemChoice;
+                    bool leave = false; // flag to leave the loop
 
-                    while (itemChoice < 1 || itemChoice > cartItems.size()) // loop until the user enters a valid choice
+                    while ((itemChoice < 1 || itemChoice > cartItems.size()) && !leave) // loop until the user enters a valid choice
                     {
-                        std::cout << "Invalid choice. Please enter a number between 1 and " << cartItems.size() << "." << std::endl;
-                        std::cout << "Or enter 0 to return to the main menu." << std::endl;
-                        std::cout << "Enter the number of the item you would like to remove from your cart: ";
-                        std::cin >> itemChoice;
+						if (itemChoice == 0) // If the user has chosen to return to the main menu, set the flag to true
+						{
+							leave = true;
+						}
+                        else // do this here to prevent seeing it an extra time before leaving the loop
+                        {
+                            std::cout << "Invalid choice. Please enter a number between 1 and " << cartItems.size() << "." << std::endl;
+                            std::cout << "Or enter 0 to return to the main menu." << std::endl;
+                            std::cout << "Enter the number of the item you would like to remove from your cart: ";
+                            std::cin >> itemChoice;
+                        }
                     }
                     
                     if (itemChoice != 0) // If the user hasn't chosen to return to the main menu, remove the item from the cart

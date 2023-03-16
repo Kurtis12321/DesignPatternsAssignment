@@ -1,16 +1,30 @@
-ORDER ID: ORD41
+ORDER ID: ORD5943
 Branch: ORD41
 Number of items in order: 4
 Total cost: £20.93
-ORDER ID: ORD41
+
+ORDER ID: ORD8341
 Branch: Treforest
 Number of items in order: 2
 Total cost: £8.97
+
 ORDER ID: ORD5322
 Branch: Treforest
 Number of items in order: 1
 Total cost: £3.99
+
 ORDER ID: ORD5410
 Branch: Treforest
 Number of items in order: 1
 Total cost: £3.98
+
+ORDER ID: ORD7850
+Branch: Cardiff
+Number of items in order: 2
+Total cost: £11.96
+
+ORDER ID: ORD8186
+Branch: Cardiff
+Number of items in order: 2
+Total cost: £8.97
+
